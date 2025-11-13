@@ -1,0 +1,59 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" color="light"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Crear Cuenta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding ion-text-center">
+
+  <div style="margin-top: 20px;">
+    
+    <ion-card color="primary" style="padding: 15px; border-radius: 15px;">
+      
+      <ion-card-header>
+        <ion-icon name="person-add-outline" style="font-size: 80px; color: white;"></ion-icon>
+        <ion-card-title style="color: white; margin-top: 10px;">Registro</ion-card-title>
+        <ion-card-subtitle style="color: #e0e0e0;">Únete a nosotros</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <form [formGroup]="formularioRegistro" (ngSubmit)="guardar()">
+          
+          <ion-item lines="none" style="--background: white; border-radius: 10px; margin-bottom: 15px; --color: black;">
+            <ion-icon name="mail-outline" slot="start" color="medium"></ion-icon>
+            <ion-label position="floating" style="color: gray;">Correo (Usuario)</ion-label>
+            <ion-input formControlName="usuario" type="email" style="color: black;"></ion-input>
+          </ion-item>
+          
+          <ion-item lines="none" style="--background: white; border-radius: 10px; margin-bottom: 5px; --color: black;">
+            <ion-icon name="key-outline" slot="start" color="medium"></ion-icon>
+            <ion-label position="floating" style="color: gray;">Contraseña</ion-label>
+            <ion-input formControlName="contrasena" type="password" style="color: black;"></ion-input>
+          </ion-item>
+
+          <div *ngIf="formularioRegistro.get('contrasena')?.hasError('minlength') && formularioRegistro.get('contrasena')?.touched" 
+               style="color: #ffcdd2; text-align: left; padding-left: 10px; margin-bottom: 10px;">
+            <small>• Mínimo 6 caracteres.</small>
+          </div>
+          <div *ngIf="formularioRegistro.get('contrasena')?.hasError('alfanumerico') && formularioRegistro.get('contrasena')?.touched" 
+               style="color: #ffcdd2; text-align: left; padding-left: 10px; margin-bottom: 10px;">
+            <small>• Debe tener letras y números.</small>
+          </div>
+
+          <br>
+          
+          <ion-button expand="block" type="submit" shape="round"
+            style="--background: #9C27B0; height: 50px; font-weight: bold;">
+            REGISTRARME
+          </ion-button>
+
+        </form>
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+
+</ion-content>

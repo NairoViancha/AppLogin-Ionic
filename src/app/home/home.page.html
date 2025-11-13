@@ -1,0 +1,35 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Inicio
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding ion-text-center">
+
+  <div class="ion-text-center" style="margin-top: 50px;">
+    
+    <ion-card color="primary">
+      <ion-card-header>
+        <ion-card-title>¡Bienvenido!</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>Selecciona una opción para continuar:</p>
+
+        <ion-button expand="block" routerLink="/login" color="light">
+          INICIAR SESIÓN
+        </ion-button>
+
+        <br>
+
+        <ion-button expand="block" routerLink="/register" style="--background: #9C27B0; color: white;">
+          CREAR CUENTA
+        </ion-button>
+
+      </ion-card-content>
+    </ion-card>
+    
+  </div>
+
+</ion-content>
